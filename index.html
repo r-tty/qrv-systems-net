@@ -1,1 +1,321 @@
-test page here
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QRV Systems</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg:        #f7f7f5;
+      --bg-card:   #ffffff;
+      --fg:        #1a1a1a;
+      --fg-muted:  #555555;
+      --border:    #e0e0dc;
+      --green:     #1a8a3a;
+      --green-dim: #2aaa50;
+      --accent:    #1a8a3a;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg:        #0f1210;
+        --bg-card:   #161b18;
+        --fg:        #e8ede9;
+        --fg-muted:  #8a9e8d;
+        --border:    #2a3530;
+        --green:     #3ddc6b;
+        --green-dim: #2db558;
+        --accent:    #3ddc6b;
+      }
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-weight: 400;
+      background: var(--bg);
+      color: var(--fg);
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    a {
+      color: var(--green);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    /* ── Layout ── */
+    .page {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem 5rem;
+    }
+
+    /* ── Header ── */
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 2rem;
+      margin-bottom: 3rem;
+    }
+
+    .logo {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 2rem;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      color: var(--fg);
+    }
+
+    .logo span {
+      color: var(--green);
+    }
+
+    .tagline {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.8rem;
+      color: var(--fg-muted);
+      margin-top: 0.35rem;
+      letter-spacing: 0.05em;
+    }
+
+    .tagline::before {
+      content: '> ';
+      color: var(--green);
+    }
+
+    /* ── Sections ── */
+    section {
+      margin-bottom: 2.8rem;
+    }
+
+    h2 {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--green);
+      margin-bottom: 1.1rem;
+    }
+
+    h2::before {
+      content: '## ';
+      opacity: 0.5;
+    }
+
+    /* ── About ── */
+    .about p {
+      color: var(--fg);
+      font-size: 0.97rem;
+      max-width: 640px;
+    }
+
+    .about p + p {
+      margin-top: 0.8rem;
+    }
+
+    /* ── Projects list ── */
+    .project-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .project-list li {
+      display: flex;
+      align-items: baseline;
+      gap: 0.6rem;
+      font-size: 0.96rem;
+    }
+
+    .project-list li::before {
+      content: '→';
+      font-family: 'IBM Plex Mono', monospace;
+      color: var(--green);
+      flex-shrink: 0;
+    }
+
+    .project-list .label {
+      font-weight: 600;
+      color: var(--fg);
+    }
+
+    .project-list .label a {
+      color: var(--fg);
+    }
+
+    .project-list .label a:hover {
+      color: var(--green);
+      text-decoration: none;
+    }
+
+    .project-list .desc {
+      color: var(--fg-muted);
+      font-size: 0.88rem;
+    }
+
+    /* ── Ideas ── */
+    .idea-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .idea-list li {
+      display: flex;
+      align-items: baseline;
+      gap: 0.6rem;
+      font-size: 0.96rem;
+      color: var(--fg-muted);
+    }
+
+    .idea-list li::before {
+      content: '?';
+      font-family: 'IBM Plex Mono', monospace;
+      color: var(--green-dim);
+      opacity: 0.6;
+      flex-shrink: 0;
+    }
+
+    /* ── Contact ── */
+    .contact-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .contact-list li {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.88rem;
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+    }
+
+    .contact-list .kind {
+      color: var(--fg-muted);
+      min-width: 3.5rem;
+      font-size: 0.78rem;
+      letter-spacing: 0.05em;
+    }
+
+    /* ── Footer ── */
+    footer {
+      margin-top: 4rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--fg-muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+
+    <header>
+      <div class="logo">QRV<span>.</span>Systems</div>
+      <div class="tagline">embedded systems · hypervisors · FPGA</div>
+    </header>
+
+    <section class="about">
+      <h2>About</h2>
+      <p>
+        I am a systems software engineer with 20+ years of experience in x86
+        virtualization, real-time operating systems, and low-level platform
+        programming.
+      </p>
+      <p>
+        QRV Systems is my independent R&amp;D effort, focusing on FPGA
+        retro-computing, operating systems research, and embedded systems
+        security. Everything here is written close to the metal — the way it
+        should be.
+      </p>
+    </section>
+
+    <section>
+      <h2>Projects</h2>
+      <ul class="project-list">
+        <li>
+          <span class="label">Text-mode Video Controllers for FPGA</span>
+          <span class="desc">UCS-2 text-mode video controller in VHDL for soft-CPU systems</span>
+        </li>
+        <li>
+          <span class="label">GateMate PC</span>
+          <span class="desc">FPGA-based personal computer on Olimex GateMateA1-EVB with NeoRV32 RISC-V soft CPU</span>
+        </li>
+        <li>
+          <span class="label">GateMate System/359</span>
+          <span class="desc">FPGA retro-computing platform</span>
+        </li>
+        <li>
+          <span class="label">
+            <a href="https://github.com/r-tty/qrv" target="_blank" rel="noopener">QRV Operating System</a>
+          </span>
+          <span class="desc">Research microkernel OS</span>
+        </li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Ideas &amp; Directions</h2>
+      <ul class="idea-list">
+        <li>DragonBoard FPGA as a video controller for SiFive Unmatched</li>
+        <li>Universal dual-architecture hypervisor for RTOSes (amd64 &amp; RISC-V)</li>
+        <li>QNX compatibility layer on top of seL4</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Development</h2>
+      <ul class="contact-list">
+        <li>
+          <span class="kind">github</span>
+          <a href="https://github.com/r-tty" target="_blank" rel="noopener">github.com/r-tty</a>
+        </li>
+        <li>
+          <span class="kind">gitlab</span>
+          <a href="https://gitlab.com/gatemate" target="_blank" rel="noopener">gitlab.com/gatemate</a>
+        </li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Contact</h2>
+      <ul class="contact-list">
+        <li>
+          <span class="kind">email</span>
+          <a href="mailto:yuriz@qrv-systems.net">yuriz@qrv-systems.net</a>
+        </li>
+        <li>
+          <span class="kind">blog</span>
+          <a href="https://r-tty.blogspot.com" target="_blank" rel="noopener">r-tty.blogspot.com</a>
+        </li>
+        <li>
+          <span class="kind">reddit</span>
+          <a href="https://reddit.com/r/QRV_OS" target="_blank" rel="noopener">r/QRV_OS</a>
+        </li>
+      </ul>
+    </section>
+
+    <footer>
+      &copy; 2026 QRV Systems &mdash; static HTML, no trackers, no JS
+    </footer>
+
+  </div>
+</body>
+</html>
